@@ -958,7 +958,7 @@ sudo rm -f /tmp/tls.crt /tmp/tls.key</code></pre></div>
     그래서 인증서가 갱신될 때마다(약 90일) 이 복사를 <b>다시</b> 해야 한다는 숙제가 남습니다.</div>
   </div>
 
-  <div class="code term"><div class="filename">터미널 · 저장소에 이미 있는 ingress 적용</div><pre><code>sudo k3s kubectl apply -f /home/ubuntu/workspace/bit-habit-infra/apps/argocd/ingress.yaml
+  <div class="code term"><div class="filename">터미널 · 저장소에 이미 있는 ingress 적용</div><pre><code>sudo k3s kubectl apply -f /home/ubuntu/workspace/bit-habit-infra/apps/argocd/ingress.yaml.example
 sudo k3s kubectl get ingress -n argocd</code></pre></div>
   <p class="expect"><b>성공:</b> <code>argocd-ingress</code>가 호스트 <code>argocd.bit-habit.com</code>으로 보입니다.
   와일드카드 DNS가 이미 이 서버를 가리키므로 이름은 바로 풀립니다.</p>
@@ -1112,7 +1112,7 @@ EOF</code></pre></div>
     <p><code>selfHeal: true</code> = 손으로 고친 걸 git으로 되돌린다.
     <code>prune: false</code> = git에서 사라졌다는 이유만으로는 <b>절대 지우지 않는다</b>.
     이 조합이 우리가 원하는 것입니다 — <b>자가 치유는 하되, 삭제는 사람 손으로</b>.
-    저장소의 <code>apps/argocd/application.yaml</code>도 정확히 이 설정입니다.</p></div>
+    저장소의 <code>apps/argocd/application.yaml.example</code>도 정확히 이 설정입니다.</p></div>
 
   <div class="code term"><div class="filename">터미널 · apps/ 전체 관리 (자동 치유, prune 없음)</div><pre><code>sudo k3s kubectl apply -n argocd -f - &lt;&lt;'EOF'
 apiVersion: argoproj.io/v1alpha1
@@ -1161,7 +1161,7 @@ EOF</code></pre></div>
     <p><code>base/ingress.yaml</code>은 <b>모든 서브도메인의 라우팅 표</b>입니다. 여기서 동기화 한 번 잘못되면
     사이트가 <b>한꺼번에</b> 내려갑니다. apps 보드가 조용해진 뒤에 붙이고, 그때도 <b>수동으로 두는 것</b>을 고려하세요.
     저장소 파일에는 <code>base/</code>와 <code>apps/</code> Application이 둘 다 정의돼 있습니다:</p>
-    <div class="code term" style="margin-top:10px"><div class="filename">터미널 · 준비됐을 때만</div><pre><code>sudo k3s kubectl apply -f /home/ubuntu/workspace/bit-habit-infra/apps/argocd/application.yaml</code></pre></div>
+    <div class="code term" style="margin-top:10px"><div class="filename">터미널 · 준비됐을 때만</div><pre><code>sudo k3s kubectl apply -f /home/ubuntu/workspace/bit-habit-infra/apps/argocd/application.yaml.example</code></pre></div>
     <p style="margin-top:8px;font-size:.92rem">엣지까지 넘길 준비가 됐을 때 적용하세요. 아니면
     <code>bit-habit-base</code> 쪽만 떼어내 <code>selfHeal: false</code>로 유지하는 것도 좋은 선택입니다.</p></div>
 

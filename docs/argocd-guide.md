@@ -1,6 +1,7 @@
 # ArgoCD Guide — From Zero to GitOps
 
-> A complete beginner's guide to ArgoCD on this cluster.
+> **Reference only.** This is a hypothetical installation on a separate lab cluster.
+> Names, URLs and sample output throughout are examples. See the [deployment inventory](../README.md) for production.
 > Every section includes a visual diagram. Read at your own pace.
 
 ---
@@ -11,7 +12,7 @@
 - [2. Why do we need it?](#2-why-do-we-need-it)
 - [3. How ArgoCD works — the big picture](#3-how-argocd-works--the-big-picture)
 - [4. Architecture — what runs inside the cluster](#4-architecture--what-runs-inside-the-cluster)
-- [5. Installation — what we did](#5-installation--what-we-did)
+- [5. Installation — lab procedure](#5-installation--what-we-did)
 - [6. Accessing the ArgoCD UI](#6-accessing-the-argocd-ui)
   - [6.1 Login credentials](#61-login-credentials)
   - [6.2 Opening the dashboard](#62-opening-the-dashboard)
@@ -195,7 +196,7 @@ flowchart TD
 
 ---
 
-## 5. Installation — what we did
+## 5. Installation — lab procedure
 
 Here is exactly what was done to install ArgoCD on this cluster:
 
@@ -217,10 +218,10 @@ curl -sSL -o /tmp/argocd https://github.com/argoproj/argo-cd/releases/latest/dow
 sudo install -m 555 /tmp/argocd /usr/local/bin/argocd
 
 # 5. Apply the Ingress so Traefik routes argocd.bit-habit.com to the server
-kubectl apply -f apps/argocd/ingress.yaml
+kubectl apply -f apps/argocd/ingress.yaml.example
 
 # 6. Apply the Application resources so ArgoCD watches this repo
-kubectl apply -f apps/argocd/application.yaml
+kubectl apply -f apps/argocd/application.yaml.example
 ```
 
 ```mermaid
