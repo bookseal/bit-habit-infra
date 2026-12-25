@@ -24,7 +24,7 @@ Every box is something actually running on this server right now.
 | `cert-manager`         | Automatic HTTPS certificate issuer                                             |
 | `kubernetes-dashboard` | `oauth2-proxy` — the GitHub login gate for the admin UI                        |
 | `headlamp`             | Headlamp itself — the dashboard that produced this screenshot                  |
-| `argocd`               | ArgoCD — GitOps controller that auto-syncs Git manifests to the cluster        |
+| `argocd`               | ArgoCD — optional GitOps controller in the tutorial        |
 
 **Want to understand what all of this means?** Start at section 1 and read as far as you like. ↓
 
@@ -657,32 +657,21 @@ Benefits:
 
 #### 4.8.2 🗺️ How this repo relates to GitOps
 
-This repo **uses ArgoCD** for GitOps. ArgoCD watches the `main` branch and automatically syncs changes to the cluster.
+The diagram above illustrates a potential workflow. This repository documents
+manual manifest application and app-specific deployment jobs. A merge to
+`main` alone does not reconcile the cluster. Check the per-service workflow
+in the [deployment inventory](../README.md) before applying anything.
 
-Two ArgoCD Applications manage this repo:
+For a manifest change, review the intended context with
+`kubectl config current-context`, preview the resource with
+`kubectl diff -f <manifest>`, then apply the reviewed file with
+`kubectl apply -f <manifest>`. Verify affected deployments with
+`kubectl rollout status deployment/<name> -n <namespace>`.
+A diff exit code of 1 indicates changes. Codes above 1 mean the comparison
+failed. Re-applying restores declared settings at deploy time only.
 
-| Application | Watches | What it manages |
-|-------------|---------|-----------------|
-| `bit-habit-base` | `base/` | Ingress, cert-manager, middlewares |
-| `bit-habit-apps` | `apps/` | All application deployments and services |
-
-```mermaid
-flowchart LR
-    GIT["📦 Git push to main"]:::git --> ARGO["🔄 ArgoCD detects change"]:::argo
-    ARGO --> SYNC["☸️ Auto-sync to cluster"]:::k8s
-    SYNC --> DASH["🖥️ Dashboard shows ✅"]:::ok
-
-    classDef git fill:#F44336,stroke:#D32F2F,color:#fff
-    classDef argo fill:#FF9800,stroke:#F57C00,color:#fff
-    classDef k8s fill:#2196F3,stroke:#1976D2,color:#fff
-    classDef ok fill:#4CAF50,stroke:#388E3C,color:#fff
-```
-
-The ArgoCD Web UI is available at `https://argocd.bit-habit.com`.
-
-> 📖 **New to ArgoCD?** Read the full beginner's guide: **[ArgoCD Guide — From Zero to GitOps](argocd-guide.md)**
->
-> It covers installation, architecture, daily operations, CLI usage, troubleshooting, and more — with visual diagrams for every concept.
+The [ArgoCD guide](argocd-guide.md) is an optional tutorial. No ArgoCD
+dashboard or automated reconciliation is required by this procedure.
 
 ---
 
@@ -963,7 +952,7 @@ Prometheus evaluates alert rules (e.g. "cert expires in less than 7 days" or "Po
 
 ### 5.6 🔀 CI/CD and GitOps questions
 
-> _You know: GitOps means Git is the source of truth. ArgoCD watches this repo and auto-applies changes to the cluster. See the [full ArgoCD guide](argocd-guide.md) for hands-on instructions._
+> _You know: GitOps means Git is the source of truth. This repo requires an explicit deployment step. See the [full ArgoCD guide](argocd-guide.md) for hands-on instructions._
 
 ---
 
